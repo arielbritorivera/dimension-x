@@ -21,6 +21,6 @@ The user's brief is quoted verbatim in `docs/BRIEF.md`; these entries only index
 ## Log
 - L1 Original request: verbatim in `docs/BRIEF.md`, preceded by "Vamos a hacer esto mejor".
 - Route: inline; every module depends on the same simulation contract, so there are no independent units to hand out.
-- Evidence: 94 unit tests and 11 browser tests pass; bots of every hero and a co-op pair finish all levels. Commits b22346b..HEAD on feat/game.
+- Evidence: 94 unit tests and 11 browser tests pass; bots of every hero and a co-op pair finish all levels. Commits on main.
 - Fixed during verification: co-op screen edge pushed players into walls; menu ignored keys after the secret scene.
-- Pending human decision: publish to GitHub + Pages. Not verified: physical gamepads, real iPhone, sound by ear, human balance.
+- User approved publishing to a public repository with GitHub Pages. Not verified: physical gamepads, real iPhone, sound by ear, human balance.

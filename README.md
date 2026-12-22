@@ -4,6 +4,8 @@
 
 Un run & gun de ciencia ficción para uno o dos jugadores. Diez dimensiones, diez jefes, un núcleo roto y un arquitecto convencido de que eres un error.
 
+**[▶ Jugar ahora](https://arielbritorivera.github.io/dimension-x/)**
+
 ## Jugar en tu equipo
 
 Necesitas [Node.js](https://nodejs.org) 22 o más nuevo.
@@ -49,9 +51,11 @@ Hay secretos: esquirlas escondidas, una dimensión que no figura en el mapa y un
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio y sube la rama `main`.
-2. En **Settings → Pages → Source**, elige **GitHub Actions**.
-3. Cada cambio en `main` pasa las pruebas y, si todas salen bien, se publica solo.
+La web se sirve desde la rama `gh-pages`, que solo contiene la versión final. Para actualizarla:
+
+1. Ejecuta `npm run check` y `npm run test:e2e`. Si algo falla, no publiques.
+2. Ejecuta `npm run build`.
+3. Sube el contenido de `dist/` a la rama `gh-pages`.
 
 ## Documentos
 
@@ -61,4 +65,4 @@ Hay secretos: esquirlas escondidas, una dimensión que no figura en el mapa y un
 
 ## Tecnologías y créditos
 
-Phaser 3, TypeScript estricto, Vite, Web Audio API, Vitest, Playwright y GitHub Actions. El código, el arte y la música se crearon con ayuda de una IA (Claude Code, de Anthropic) a partir de la visión de Ariellito. No hay imágenes ni audios descargados: todo se dibuja y se sintetiza con código. Las fuentes Orbitron y Chakra Petch tienen licencia SIL Open Font License.
+Phaser 3, TypeScript estricto, Vite, Web Audio API, Vitest y Playwright. El código, el arte y la música se crearon con ayuda de una IA (Claude Code, de Anthropic) a partir de la visión de Ariellito. No hay imágenes ni audios descargados: todo se dibuja y se sintetiza con código. Las fuentes Orbitron y Chakra Petch tienen licencia SIL Open Font License.

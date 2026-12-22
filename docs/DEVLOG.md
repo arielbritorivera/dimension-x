@@ -9,7 +9,7 @@ Una sesión de trabajo el 21 de diciembre de 2026, de 20:33 a 21:28 (hora del eq
 - **Claude Code (Anthropic, modelo Opus 5.6)**: escribió el código, el arte generado, la música y las pruebas a partir del encargo guardado en [BRIEF.md](BRIEF.md).
 - **Phaser 3.90, TypeScript estricto, Vite**: motor, lenguaje y empaquetado.
 - **Vitest y Playwright**: pruebas de reglas y de navegador. **Prettier**: formato.
-- **GitHub Actions y GitHub Pages**: pruebas y publicación automáticas, preparadas.
+- **GitHub Pages**: publicación desde la rama `gh-pages`. Las pruebas se ejecutan antes de publicar, en el equipo de desarrollo.
 
 ## Decisiones
 

@@ -53,7 +53,8 @@ teclado / mando / táctil
 - [x] Cooperativo, mandos y controles táctiles
 - [x] Historia, logros, ranking y secretos
 - [x] Pruebas automáticas y en navegador
-- [x] Integración continua y despliegue preparados
+- [x] Publicación en GitHub Pages
+- [ ] Pruebas automáticas en GitHub con cada cambio
 - [ ] Ajustar la dificultad con partidas reales de Ariellito y su padre
 - [ ] Probar con mandos físicos de varias marcas
 - [ ] Ideas futuras: modo contrarreloj, editor de niveles

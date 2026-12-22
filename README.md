@@ -1,6 +1,6 @@
 # DIMENSION X
 
-**Beyond the Limits of Reality** · Dirección creativa: Ariellito · Gentleman Game Jam
+**Beyond the Limits of Reality** · Dirección creativa: Ariel B.F · Gentleman Game Jam
 
 Un run & gun de ciencia ficción para uno o dos jugadores. Diez dimensiones, diez jefes, un núcleo roto y un arquitecto convencido de que eres un error.
 
@@ -65,4 +65,4 @@ La web se sirve desde la rama `gh-pages`, que solo contiene la versión final. P
 
 ## Tecnologías y créditos
 
-Phaser 3, TypeScript estricto, Vite, Web Audio API, Vitest y Playwright. El código, el arte y la música se crearon con ayuda de una IA (Claude Code, de Anthropic) a partir de la visión de Ariellito. No hay imágenes ni audios descargados: todo se dibuja y se sintetiza con código. Las fuentes Orbitron y Chakra Petch tienen licencia SIL Open Font License.
+Phaser 3, TypeScript estricto, Vite, Web Audio API, Vitest y Playwright. El código, el arte y la música se crearon con ayuda de una IA (Claude Code, de Anthropic) a partir de la visión de Ariel B.F. No hay imágenes ni audios descargados: todo se dibuja y se sintetiza con código. Las fuentes Orbitron y Chakra Petch tienen licencia SIL Open Font License.

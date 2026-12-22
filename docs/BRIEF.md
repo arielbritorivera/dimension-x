@@ -1,6 +1,6 @@
 # **Prompt para Opus 5.6 — DIMENSION X**
 
-Actúa como desarrollador sénior de videojuegos, game designer y director artístico. Tu misión es diseñar e implementar un videojuego completo para el **Gentleman Game Jam**, bajo la dirección creativa de Ariellito.
+Actúa como desarrollador sénior de videojuegos, game designer y director artístico. Tu misión es diseñar e implementar un videojuego completo para el **Gentleman Game Jam**, bajo la dirección creativa de Ariel B.F.
 
 ## **Concepto**
 
@@ -102,6 +102,6 @@ El resultado debe ser un videojuego completo, original, visualmente atractivo, d
 
 Registra las decisiones técnicas, las pruebas realizadas, las herramientas utilizadas y el tiempo de desarrollo.
 
-**Prioriza la diversión sobre la cantidad de código. No queremos una demostración técnica: queremos un videojuego que Ariellito pueda enseñar con orgullo a sus amigos y con el que disfrute jugando junto a su padre.**
+**Prioriza la diversión sobre la cantidad de código. No queremos una demostración técnica: queremos un videojuego que Ariel B.F pueda enseñar con orgullo a sus amigos y con el que disfrute jugando junto a su padre.**
 
 Comienza el desarrollo. No te limites a entregar una propuesta o un documento de planificación.

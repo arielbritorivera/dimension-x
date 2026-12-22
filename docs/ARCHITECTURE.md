@@ -56,6 +56,6 @@ teclado / mando / táctil
 - [x] Pruebas automáticas y en navegador
 - [x] Publicación en GitHub Pages
 - [ ] Pruebas automáticas en GitHub con cada cambio
-- [ ] Ajustar la dificultad con partidas reales de Ariellito y su padre
+- [ ] Ajustar la dificultad con partidas reales de Ariel B.F y su padre
 - [ ] Probar con mandos físicos de varias marcas
 - [ ] Ideas futuras: modo contrarreloj, editor de niveles

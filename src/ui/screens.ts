@@ -39,7 +39,7 @@ export const titleScreen = (go: () => void): HTMLElement =>
     h('div.logo', {}, h('span', {}, 'DIMENSION'), h('strong', { 'data-t': 'X' }, 'X')),
     h('p.tag', {}, 'BEYOND THE LIMITS OF REALITY'),
     h('button.press', { type: 'button', 'data-nav': '1' }, 'PULSA PARA EMPEZAR'),
-    h('p.credit', {}, 'Dirección creativa: Ariellito · Gentleman Game Jam'),
+    h('p.credit', {}, 'Dirección creativa: Ariel B.F · Gentleman Game Jam'),
   );
 
 export function mainMenu(
@@ -467,8 +467,8 @@ export const credits = (score: number, done: () => void): HTMLElement =>
       'dl',
       {},
       ...[
-        ['Dirección creativa', 'Ariellito'],
-        ['Producción', 'Ariellito y su padre'],
+        ['Dirección creativa', 'Ariel B.F'],
+        ['Producción', 'Ariel B.F y su padre'],
         ['Código, arte y música', 'Generados con ayuda de IA (Claude Code)'],
         ['Evento', 'Gentleman Game Jam'],
       ].map(([a, b]) => h('div', {}, h('dt', {}, a ?? ''), h('dd', {}, b ?? ''))),

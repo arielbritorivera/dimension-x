@@ -2,7 +2,7 @@
 
 ## Tiempo
 
-Una sesión de trabajo el 21 de diciembre de 2026, de 20:33 a 21:28 (hora del equipo). Es tiempo de desarrollo asistido por IA; no incluye las partidas de prueba de Ariellito y su padre, que están pendientes.
+Una sesión de trabajo el 21 de diciembre de 2026, de 20:33 a 21:28 (hora del equipo). Es tiempo de desarrollo asistido por IA; no incluye las partidas de prueba de Ariel B.F y su padre, que están pendientes.
 
 ## Herramientas
 

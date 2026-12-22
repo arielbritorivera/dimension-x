@@ -10,6 +10,7 @@ import { T, TILE, VIEW_H, VIEW_W, type Buttons, type GameEvent } from '../sim/ty
 import { clamp } from '../sim/util';
 import type { Player } from '../sim/player';
 import type { World } from '../sim/world';
+import type { Enemy } from '../sim/enemies';
 import { EFFECTS, type Stage } from './effects';
 import { FinalShader } from './final-shader';
 import { Particles } from './particles';
@@ -485,7 +486,8 @@ export class GameScene extends Phaser.Scene implements Stage {
       );
     // Si hay que voltear, el origen también se refleja para que los pies no se muevan.
     if (p.dir < 0) s.setOrigin(1 - HERO_CELL.ox / HERO_CELL.w, s.originY);
-    s.setAlpha(p.inv > 0 && p.dash === 0 && t % 6 < 3 ? 0.35 : 1);
+    // Parpadea sin volverse invisible: siempre hay que poder ver al héroe.
+    s.setAlpha(p.inv > 0 && p.dash === 0 && t % 8 < 4 ? 0.72 : 1);
     const c = p.def.color,
       my = p.y - (p.h / 2) * p.grav;
     this.lit(p.x, my, this.def?.dark ? 215 : 170, mixWhite(c));
@@ -560,6 +562,16 @@ export class GameScene extends Phaser.Scene implements Stage {
       });
   }
 
+  /** Un enemigo encima de un héroe recién golpeado se atenúa para no taparlo. */
+  private coversHero(w: World, e: Enemy): boolean {
+    return w.alive.some(
+      (p) =>
+        p.inv > 0 &&
+        Math.abs(p.x - e.x) < (p.w + e.w) / 2 + 12 &&
+        Math.abs(p.y - p.h / 2 - (e.y - e.h / 2)) < (p.h + e.h) / 2 + 6,
+    );
+  }
+
   private drawFoes(w: World, t: number, seen: Set<object>): void {
     for (const e of w.enemies) {
       if (!w.onScreen(e.x, e.y, 90)) continue;
@@ -577,7 +589,7 @@ export class GameScene extends Phaser.Scene implements Stage {
         .setFlip(left, e.flip)
         .setOrigin(left ? 1 - o.x : o.x, e.flip ? 1 - o.y : o.y)
         .setPosition(Math.round(e.x), Math.round(e.flip ? e.y - e.h : e.y))
-        .setAlpha(e.alpha);
+        .setAlpha(e.alpha * (this.coversHero(w, e) ? 0.45 : 1));
       if (e.type === 'talon')
         s.setRotation(e.state === 'dive' ? Math.atan2(e.vy, Math.abs(e.vx)) * e.dir * 0.6 : 0);
       if (e.flash > 0) s.setTintFill(0xffffff);

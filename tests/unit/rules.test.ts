@@ -273,3 +273,30 @@ it('la simulación es determinista: misma semilla, mismo resultado', () => {
   };
   expect(play()).toBe(play());
 });
+
+describe('Trato justo', () => {
+  it('tras morder, el rapaz se aparta aunque el héroe esté contra un muro', () => {
+    let touching = 0;
+    for (let gap = 40; gap <= 100; gap += 10) {
+      const w = world(['axel']),
+        p = first(w);
+      p.place(p.x + 130, p.y);
+      p.inv = 0;
+      const wall = Math.floor(p.x / 16) + 2,
+        row = Math.floor(p.y / 16);
+      for (let r = row - 6; r < row; r++) w.map.set(wall, r, 1);
+      const e = w.spawn('raptor', p.x - gap, p.y);
+      e.awake = true;
+      let bitten = false;
+      for (let i = 0; i < 200 && !bitten; i++) bitten = run(w, 1).includes('hurt');
+      expect(bitten, `distancia ${gap}`).toBe(true);
+      run(w, 25);
+      for (let i = 0; i < 40; i++) {
+        run(w, 1);
+        if (Math.abs(e.x - p.x) < 40) touching++;
+      }
+    }
+    // 7 encuentros × 40 pasos: encima del héroe, menos de una décima parte del tiempo.
+    expect(touching).toBeLessThan(28);
+  });
+});

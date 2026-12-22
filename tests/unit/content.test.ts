@@ -4,6 +4,7 @@ import { THEMES } from '../../src/art/themes';
 import { SFX } from '../../src/audio/sfx';
 import { AMBIENCE, SONGS } from '../../src/audio/songs';
 import { CAMPAIGN } from '../../src/content/campaign';
+import { TileMap } from '../../src/sim/physics';
 import { VIEW_H, VIEW_W } from '../../src/sim/types';
 
 const levels = CAMPAIGN.map((def) => ({ def, level: def.build() })),
@@ -32,6 +33,26 @@ describe('Contenido de la campaña', () => {
         level.props.filter((p) => ['crate', 'barrel', 'pod', 'icicle'].includes(p.kind)).length,
         def.name,
       ).toBeGreaterThan(0);
+    }
+  });
+  it('ningún enemigo espera en un foso sin sitio para esquivarlo', () => {
+    for (const { def, level } of levels) {
+      const map = new TileMap(level);
+      for (const e of level.enemies) {
+        const col = Math.floor(e.x / 16),
+          row = Math.floor((e.y - 8) / 16);
+        // Los que cuelgan del techo o vuelan no encierran a nadie.
+        if (e.flip || TileMap.solid(map.at(col, row)) || !TileMap.solid(map.at(col, row + 1))) continue;
+        const wall = (side: number): number => {
+          for (let i = 1; i < 14; i++)
+            if (TileMap.solid(map.at(col + side * i, row)) && TileMap.solid(map.at(col + side * i, row - 1)))
+              return i;
+          return 99;
+        };
+        expect(wall(-1) + wall(1) - 1, `${def.name}: ${e.type} en la columna ${col}`).toBeGreaterThanOrEqual(
+          8,
+        );
+      }
     }
   });
   it('la arena de cada jefe cabe entera en pantalla', () => {

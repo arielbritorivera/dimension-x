@@ -233,9 +233,13 @@ const BRAINS: Record<EnemyId, Brain> = {
       if (e.ground) e.go('');
       return;
     }
-    if (e.ground && e.st % 14 === 0) e.face(p);
+    // Tras un golpe se aparta: el jugador necesita un respiro para reaccionar.
+    const retreat = p.inv > 25 && Math.abs(p.x - e.x) < 130;
+    if (retreat) e.dir = p.x > e.x ? -1 : 1;
+    else if (e.ground && e.st % 14 === 0) e.face(p);
     e.walk(w, 2.7, false);
-    if (e.ground && e.st > 30 && Math.abs(p.x - e.x) < 120) {
+    if (retreat && e.wall) return;
+    if (!retreat && e.ground && e.st > 30 && Math.abs(p.x - e.x) < 120) {
       e.vy = -5.4;
       e.vx = e.dir * 3.7;
       e.ground = false;

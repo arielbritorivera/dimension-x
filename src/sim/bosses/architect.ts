@@ -302,6 +302,15 @@ export class Architect extends Boss {
     }
   }
 
+  override portrait(): Part[] {
+    this.x = this.y = 0;
+    this.phase = 2;
+    this.hands.forEach((h, i) => {
+      h.x = i ? 105 : -105;
+      h.y = 34;
+    });
+    return this.pose();
+  }
   protected pose(): Part[] {
     const { x, y } = this,
       shake = this.state === 'shift' ? Math.sin(this.t * 2) * 3 : 0;

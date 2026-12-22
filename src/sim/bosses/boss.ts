@@ -144,6 +144,10 @@ export abstract class Boss {
   protected entrance(_w: World): void {}
   protected abstract think(w: World, p: Player): void;
   protected abstract pose(w: World): Part[];
+  /** Cuerpo completo y quieto para las escenas de la historia, con los pies en (0, 0). */
+  portrait(): Part[] {
+    return [];
+  }
 
   // --- Patrones de ataque reutilizables ---
   protected shot(w: World, x: number, y: number, a: number, speed: number, o: Partial<ShotSpec> = {}): void {

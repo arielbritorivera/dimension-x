@@ -1470,7 +1470,10 @@ export const PART_TINT: Record<string, number> = {
 };
 
 export function bossPart(name: string, rim: number): Forge {
-  const [w, h, draw] = BOSS_PARTS[name] ?? [8, 8, (): void => {}],
+  const spec = BOSS_PARTS[name];
+  // Sin este aviso, un nombre mal escrito dejaba al jefe invisible sin que nadie se enterara.
+  if (!spec) throw new Error(`No existe la pieza de jefe «${name}»`);
+  const [w, h, draw] = spec,
     f = new Forge(w, h);
   f.rim = rim;
   f.at(w / 2, h / 2);

@@ -2,19 +2,20 @@ import { bossPart } from '../art/bosses';
 import { HERO_CELL, POSES, bust, heroSheet, type Speaker } from '../art/heroes';
 import { parallaxLayer, skyLayer } from '../art/scenery';
 import { itemArt } from '../art/objects';
+import { THEMES } from '../art/themes';
 import type { ThemeId } from '../content/campaign';
 import { perform, type Reply } from '../content/story';
+import { createBoss, type BossId } from '../sim/bosses';
 import type { HeroId } from '../sim/types';
 import { art, h } from './dom';
 
 interface Actor {
-  kind: 'hero' | 'boss' | 'item' | 'core';
+  kind: 'hero' | 'boss' | 'core';
   id: string;
   x: number;
   y: number;
   scale: number;
   pose?: number;
-  drift?: number;
   flip?: boolean;
 }
 export interface Slide {
@@ -45,6 +46,8 @@ const hero = (id: HeroId, x: number, scale = 3, pose: number = POSES.idle, y = 3
 });
 const core = (x: number, y: number, scale: number): Actor => ({ kind: 'core', id: '', x, y, scale });
 
+const boss = (id: BossId, x: number, y: number, scale: number): Actor => ({ kind: 'boss', id, x, y, scale });
+
 export const PROLOGUE: Slide[] = [
   {
     theme: 'lab',
@@ -62,7 +65,7 @@ export const PROLOGUE: Slide[] = [
     theme: 'jungle',
     text: 'El núcleo de la realidad estalla en diez fragmentos. Los mundos empiezan a mezclarse.',
     pan: 60,
-    actors: [{ kind: 'boss', id: 'rex-head', x: 440, y: 190, scale: 2, drift: 0.2 }],
+    actors: [boss('rex', 345, 296, 1.5)],
   },
   {
     theme: 'neon',
@@ -74,7 +77,7 @@ export const PROLOGUE: Slide[] = [
     who: 'THE ARCHITECT',
     text: 'No fue un accidente. Yo solo quiero una realidad sin errores. Y ustedes… son un error.',
     tint: 'rgba(70,10,110,.25)',
-    actors: [{ kind: 'boss', id: 'arch-mask', x: 320, y: 150, scale: 1.7, drift: 0.15 }],
+    actors: [boss('architect', 290, 160, 1.7)],
   },
 ];
 const LAST_WORDS: Reply = {
@@ -174,8 +177,17 @@ function paint(s: Slide): HTMLCanvasElement {
         HERO_CELL.h,
       );
     } else if (a.kind === 'boss') {
-      const f = bossPart(a.id, 0xb06bff).toCanvas();
-      g.drawImage(f, -f.width / 2, -f.height / 2);
+      // El mismo cuerpo que en el combate, pieza a pieza: así nunca sale incompleto.
+      for (const p of createBoss(a.id as BossId, 0, 0, 1, 1).portrait()) {
+        const f = bossPart(p.tex, THEMES[s.theme].accent).toCanvas();
+        g.save();
+        g.globalAlpha = p.alpha;
+        g.translate(p.x, p.y);
+        g.rotate(p.rot);
+        g.scale(p.sx, p.sy);
+        g.drawImage(f, -f.width / 2, -f.height / 2);
+        g.restore();
+      }
     } else {
       const f = itemArt('shard').toCanvas(),
         q = g.createRadialGradient(0, 0, 2, 0, 0, 70);

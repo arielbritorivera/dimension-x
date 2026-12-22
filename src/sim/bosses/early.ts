@@ -105,6 +105,13 @@ export class TyrantRex extends Boss {
     }
     this.x = clamp(this.x, this.left + 70, this.left + 570);
   }
+  override portrait(): Part[] {
+    this.x = this.y = 0;
+    this.dir = 1;
+    this.jaw = 1;
+    this.step0 = -0.35; // A medio paso: se distinguen las dos patas.
+    return this.pose();
+  }
   protected pose(): Part[] {
     const { x, y, dir: d } = this,
       s = Math.sin(this.step0 * Math.PI),

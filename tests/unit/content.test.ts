@@ -8,7 +8,9 @@ import { HEROES } from '../../src/content/heroes';
 import { perform } from '../../src/content/story';
 import { TileMap } from '../../src/sim/physics';
 import { VIEW_H, VIEW_W, type HeroId } from '../../src/sim/types';
-import { ending } from '../../src/ui/cinema';
+import { bossPart } from '../../src/art/bosses';
+import { createBoss, type BossId } from '../../src/sim/bosses';
+import { PROLOGUE, SECRET, ending } from '../../src/ui/cinema';
 
 const levels = CAMPAIGN.map((def) => ({ def, level: def.build() })),
   main = levels.filter((l) => l.def.id <= 10);
@@ -141,5 +143,26 @@ describe('Historia', () => {
       const speakers = ending([id]).flatMap((s) => (s.who ? [s.who] : []));
       expect(speakers).toEqual(['DRA. VEGA', HEROES[id].name]);
     }
+  });
+  it('los jefes de las escenas salen de cuerpo entero y con piezas que existen', () => {
+    const cast = [...PROLOGUE, ...SECRET, ...ending(['axel'])]
+      .flatMap((s) => s.actors)
+      .filter((a) => a.kind === 'boss');
+    expect(cast.map((a) => a.id)).toEqual(['rex', 'architect']);
+    const parts = (id: string): string[] =>
+      createBoss(id as BossId, 0, 0, 1, 1)
+        .portrait()
+        .map((p) => p.tex);
+    for (const a of cast)
+      for (const tex of parts(a.id)) expect(() => bossPart(tex, 0xffffff), `${a.id}: ${tex}`).not.toThrow();
+    expect(parts('rex').sort()).toEqual([
+      'rex-body',
+      'rex-head',
+      'rex-jaw',
+      'rex-leg',
+      'rex-leg',
+      'rex-tail',
+    ]);
+    expect(parts('architect').sort()).toEqual(['arch-crown', 'arch-face', 'arch-hand', 'arch-hand']);
   });
 });

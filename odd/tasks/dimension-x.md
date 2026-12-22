@@ -14,10 +14,13 @@ The user's brief is quoted verbatim in `docs/BRIEF.md`; these entries only index
 - S8 (assumption, from playtest feedback) Phones: comfortable touch controls and audible sound on iPhone.
 
 ## Tasks
-- [ ] T1 Vertical slice: simulation, art forge, renderer, UI, audio, level 1 and its boss (S1-S5, S8) - inline
-- [ ] T2 Campaign: levels 2-10, hidden dimension, enemies, bosses, songs, story (S4, S6) - inline
-- [ ] T3 Verification, docs, CI and deploy preparation (S1, S7) - inline
+- [x] T1 Vertical slice: simulation, art forge, renderer, UI, audio, level 1 and its boss (S1-S5, S8) - inline
+- [x] T2 Campaign: levels 2-10, hidden dimension, enemies, bosses, songs, story (S4, S6) - inline
+- [x] T3 Verification, docs, CI and deploy preparation (S1, S7) - inline
 
 ## Log
 - L1 Original request: verbatim in `docs/BRIEF.md`, preceded by "Vamos a hacer esto mejor".
 - Route: inline; every module depends on the same simulation contract, so there are no independent units to hand out.
+- Evidence: 94 unit tests and 11 browser tests pass; bots of every hero and a co-op pair finish all levels. Commits b22346b..HEAD on feat/game.
+- Fixed during verification: co-op screen edge pushed players into walls; menu ignored keys after the secret scene.
+- Pending human decision: publish to GitHub + Pages. Not verified: physical gamepads, real iPhone, sound by ear, human balance.

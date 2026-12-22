@@ -1,6 +1,12 @@
 import type { WeaponId } from '../sim/types';
 
-export interface WeaponDef { id: WeaponId; name: string; info: string; delay: number; color: number }
+export interface WeaponDef {
+  id: WeaponId;
+  name: string;
+  info: string;
+  delay: number;
+  color: number;
+}
 
 /** `delay` = pasos entre disparos (60 pasos = 1 segundo) antes de aplicar la cadencia del héroe. */
 export const WEAPONS: Record<WeaponId, WeaponDef> = {

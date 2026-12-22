@@ -29,11 +29,23 @@ void main() {
 }`;
 
 export class FinalShader extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {
-  chroma = 0; bloom = 1; glitch = 0; scan = 0; tint: [number, number, number] = [1, 1, 1];
+  chroma = 0;
+  bloom = 1;
+  glitch = 0;
+  scan = 0;
+  tint: [number, number, number] = [1, 1, 1];
   wave = { x: 0.5, y: 0.5, r: 9, power: 0 };
-  constructor(game: Phaser.Game) { super({ game, name: 'FinalShader', fragShader: FRAGMENT }); }
+  constructor(game: Phaser.Game) {
+    super({ game, name: 'FinalShader', fragShader: FRAGMENT });
+  }
   override onPreRender(): void {
-    this.set2f('uPx', 1 / 640, 1 / 360); this.set1f('uTime', this.game.loop.time / 1000); this.set1f('uChroma', this.chroma); this.set1f('uBloom', this.bloom); this.set1f('uGlitch', this.glitch); this.set1f('uScan', this.scan);
-    this.set4f('uWave', this.wave.x, this.wave.y, this.wave.r, this.wave.power); this.set3f('uTint', ...this.tint);
+    this.set2f('uPx', 1 / 640, 1 / 360);
+    this.set1f('uTime', this.game.loop.time / 1000);
+    this.set1f('uChroma', this.chroma);
+    this.set1f('uBloom', this.bloom);
+    this.set1f('uGlitch', this.glitch);
+    this.set1f('uScan', this.scan);
+    this.set4f('uWave', this.wave.x, this.wave.y, this.wave.r, this.wave.power);
+    this.set3f('uTint', ...this.tint);
   }
 }

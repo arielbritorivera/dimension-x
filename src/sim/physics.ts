@@ -2,22 +2,42 @@ import { GRAVITY, MAX_FALL, T, TILE, type Body, type Rect } from './types';
 import type { Level } from './level';
 
 /** Plataforma móvil: solo sostiene por arriba. */
-export interface Deck { x: number; y: number; w: number; vx: number; vy: number; solid: boolean }
+export interface Deck {
+  x: number;
+  y: number;
+  w: number;
+  vx: number;
+  vy: number;
+  solid: boolean;
+}
 
-export const bodyRect = (b: Body): Rect => ({ x: b.x - b.w / 2, y: b.grav === 1 ? b.y - b.h : b.y, w: b.w, h: b.h });
+export const bodyRect = (b: Body): Rect => ({
+  x: b.x - b.w / 2,
+  y: b.grav === 1 ? b.y - b.h : b.y,
+  w: b.w,
+  h: b.h,
+});
 
 export class TileMap {
   readonly tiles: Uint8Array;
-  constructor(readonly level: Level) { this.tiles = level.tiles.slice(); }
+  constructor(readonly level: Level) {
+    this.tiles = level.tiles.slice();
+  }
 
   at(c: number, r: number): number {
     if (c < 0 || c >= this.level.cols) return T.SOLID;
     if (r < 0 || r >= this.level.rows) return T.EMPTY;
     return this.tiles[r * this.level.cols + c] ?? T.EMPTY;
   }
-  atPx(x: number, y: number): number { return this.at(Math.floor(x / TILE), Math.floor(y / TILE)); }
-  static solid(t: number): boolean { return t !== T.EMPTY && t !== T.ONEWAY && t !== T.HAZARD; }
-  solidAt(x: number, y: number): boolean { return TileMap.solid(this.atPx(x, y)); }
+  atPx(x: number, y: number): number {
+    return this.at(Math.floor(x / TILE), Math.floor(y / TILE));
+  }
+  static solid(t: number): boolean {
+    return t !== T.EMPTY && t !== T.ONEWAY && t !== T.HAZARD;
+  }
+  solidAt(x: number, y: number): boolean {
+    return TileMap.solid(this.atPx(x, y));
+  }
 
   blocked(r: Rect, doors: readonly Rect[]): boolean {
     for (let c = Math.floor(r.x / TILE); c <= Math.floor((r.x + r.w - 0.01) / TILE); c++)
@@ -31,10 +51,19 @@ export class TileMap {
         if (this.at(c, q) === tile) return true;
     return false;
   }
-  set(c: number, r: number, t: number): void { if (c >= 0 && c < this.level.cols && r >= 0 && r < this.level.rows) this.tiles[r * this.level.cols + c] = t; }
+  set(c: number, r: number, t: number): void {
+    if (c >= 0 && c < this.level.cols && r >= 0 && r < this.level.rows)
+      this.tiles[r * this.level.cols + c] = t;
+  }
 }
 
-export interface MoveOptions { gravity: number; stepUp: boolean; dropThrough: boolean; decks: readonly Deck[]; doors: readonly Rect[] }
+export interface MoveOptions {
+  gravity: number;
+  stepUp: boolean;
+  dropThrough: boolean;
+  decks: readonly Deck[];
+  doors: readonly Rect[];
+}
 
 /**
  * Mueve un cuerpo respetando el mapa. Primero en horizontal y luego en
@@ -47,15 +76,25 @@ export function moveBody(map: TileMap, b: Body, o: MoveOptions): Deck | null {
     b.x += b.vx;
     if (map.blocked(bodyRect(b), o.doors)) {
       // Escalón de una casilla: se sube corriendo, sin cortar el ritmo.
-      const y0 = b.y; let climbed = false;
+      const y0 = b.y;
+      let climbed = false;
       if (o.stepUp && b.ground) {
-        b.y -= TILE * b.grav; climbed = !map.blocked(bodyRect(b), o.doors);
+        b.y -= TILE * b.grav;
+        climbed = !map.blocked(bodyRect(b), o.doors);
         if (!climbed) b.y = y0;
       }
       if (!climbed) {
-        const s = Math.sign(b.vx); b.x -= b.vx;
-        for (let i = 0; i < Math.ceil(Math.abs(b.vx)); i++) { b.x += s; if (map.blocked(bodyRect(b), o.doors)) { b.x -= s; break; } }
-        b.wall = s; b.vx = 0;
+        const s = Math.sign(b.vx);
+        b.x -= b.vx;
+        for (let i = 0; i < Math.ceil(Math.abs(b.vx)); i++) {
+          b.x += s;
+          if (map.blocked(bodyRect(b), o.doors)) {
+            b.x -= s;
+            break;
+          }
+        }
+        b.wall = s;
+        b.vx = 0;
       }
     }
   }
@@ -69,19 +108,39 @@ export function moveBody(map: TileMap, b: Body, o: MoveOptions): Deck | null {
   if (map.blocked(bodyRect(b), o.doors)) {
     b.y = before;
     const s = Math.sign(b.vy) || b.grav;
-    for (let i = 0; i < Math.ceil(Math.abs(b.vy)); i++) { b.y += s; if (map.blocked(bodyRect(b), o.doors)) { b.y -= s; break; } }
-    if (falling) { b.y = b.grav === 1 ? Math.round(b.y) : Math.round(b.y); b.ground = true; }
+    for (let i = 0; i < Math.ceil(Math.abs(b.vy)); i++) {
+      b.y += s;
+      if (map.blocked(bodyRect(b), o.doors)) {
+        b.y -= s;
+        break;
+      }
+    }
+    if (falling) {
+      b.y = b.grav === 1 ? Math.round(b.y) : Math.round(b.y);
+      b.ground = true;
+    }
     b.vy = 0;
     if (falling) return null;
   }
   if (falling && b.grav === 1 && !o.dropThrough) {
-    const row = Math.floor(b.y / TILE), top = row * TILE;
+    const row = Math.floor(b.y / TILE),
+      top = row * TILE;
     if (before <= top + 0.01 && b.y >= top)
       for (let c = Math.floor((b.x - b.w / 2) / TILE); c <= Math.floor((b.x + b.w / 2 - 0.01) / TILE); c++)
-        if (map.at(c, row) === T.ONEWAY) { b.y = top; b.vy = 0; b.ground = true; return null; }
+        if (map.at(c, row) === T.ONEWAY) {
+          b.y = top;
+          b.vy = 0;
+          b.ground = true;
+          return null;
+        }
     for (const d of o.decks) {
       if (!d.solid || b.x + b.w / 2 < d.x || b.x - b.w / 2 > d.x + d.w) continue;
-      if (before <= d.y - d.vy + 3 && b.y >= d.y - 1) { b.y = d.y; b.vy = 0; b.ground = true; return d; }
+      if (before <= d.y - d.vy + 3 && b.y >= d.y - 1) {
+        b.y = d.y;
+        b.vy = 0;
+        b.ground = true;
+        return d;
+      }
     }
   }
   return null;

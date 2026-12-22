@@ -44,7 +44,8 @@ teclado / mando / táctil
 
 1. En `src/content/heroes.ts`, cambia `jump` de NOVA de `6.9` a `8`. Guarda y pruébalo.
 2. En `src/audio/songs.ts`, cambia números en `lead`: son las notas.
-3. En `src/content/campaign.ts`, añade un enemigo a un nivel. Luego ejecuta `npm test`: el robot te dirá si aún se puede terminar.
+3. En `src/content/campaign.ts`, busca `intro` y cambia lo que dice cada héroe.
+4. En ese mismo archivo, añade un enemigo a un nivel. Luego ejecuta `npm test`: el robot te dirá si aún se puede terminar.
 
 ## Hoja de ruta
 

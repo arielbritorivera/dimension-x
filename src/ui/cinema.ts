@@ -3,6 +3,7 @@ import { HERO_CELL, POSES, bust, heroSheet, type Speaker } from '../art/heroes';
 import { parallaxLayer, skyLayer } from '../art/scenery';
 import { itemArt } from '../art/objects';
 import type { ThemeId } from '../content/campaign';
+import { perform, type Reply } from '../content/story';
 import type { HeroId } from '../sim/types';
 import { art, h } from './dom';
 
@@ -76,42 +77,53 @@ export const PROLOGUE: Slide[] = [
     actors: [{ kind: 'boss', id: 'arch-mask', x: 320, y: 150, scale: 1.7, drift: 0.15 }],
   },
 ];
-export const ENDING: Slide[] = [
-  {
-    theme: 'void',
-    text: 'La máscara se rompe. Detrás no hay un monstruo: hay un hombre que no soportó haberse equivocado.',
-    shake: true,
-    actors: [core(320, 150, 2)],
-  },
-  {
-    theme: 'lab',
-    who: 'DRA. VEGA',
-    text: 'Elías… un mundo sin errores tampoco tiene segundas oportunidades. Ven a casa.',
-    actors: [hero('axel', 440, 2.4)],
-  },
-  {
-    theme: 'orbit',
-    text: 'Los diez fragmentos vuelven a su sitio. Una a una, las dimensiones recuerdan quiénes son.',
-    pan: 50,
-    actors: [core(320, 150, 1.6)],
-  },
-  {
-    theme: 'desert',
-    who: 'TITAN',
-    text: 'Conclusión: la realidad es imperfecta. Recomendación: conservarla así.',
-    actors: [hero('nova', 210, 3), hero('axel', 330, 3), hero('titan', 460, 3)],
-  },
-  {
-    theme: 'jungle',
-    text: 'La brújula, por fin, deja de girar. Apunta hacia adelante.',
-    pan: 80,
-    actors: [
-      hero('nova', 220, 3, POSES.run + 2),
-      hero('axel', 330, 3, POSES.run + 5),
-      hero('titan', 450, 3, POSES.run + 8),
-    ],
-  },
-];
+const LAST_WORDS: Reply = {
+  axel: 'La realidad es frágil. Por eso vale la pena sostenerla.',
+  nova: 'Sigue siendo un desastre de mundo. No le cambien nada.',
+  titan: 'Conclusión: la realidad es imperfecta. Recomendación: conservarla así.',
+  echo: 'Así que esto es lo que venía después. Nunca había llegado tan lejos.',
+};
+/** El final lo protagonizan quienes jugaron; los demás héroes los acompañan. */
+export function ending(heroes: readonly HeroId[]): Slide[] {
+  const lead = heroes[0] ?? 'axel',
+    [left, right] = [...new Set<HeroId>([...heroes, 'axel', 'nova', 'titan'])].filter((id) => id !== lead);
+  const team = (run: boolean): Actor[] =>
+    [left, lead, right].flatMap((id, i) =>
+      id ? [hero(id, 210 + i * 122, 3, run ? POSES.run + 2 + i * 3 : POSES.idle)] : [],
+    );
+  return [
+    {
+      theme: 'void',
+      text: 'La máscara se rompe. Detrás no hay un monstruo: hay un hombre que no soportó haberse equivocado.',
+      shake: true,
+      actors: [core(320, 150, 2)],
+    },
+    {
+      theme: 'lab',
+      who: 'DRA. VEGA',
+      text: 'Elías… un mundo sin errores tampoco tiene segundas oportunidades. Ven a casa.',
+      actors: [hero(lead, 440, 2.4)],
+    },
+    {
+      theme: 'orbit',
+      text: 'Los diez fragmentos vuelven a su sitio. Una a una, las dimensiones recuerdan quiénes son.',
+      pan: 50,
+      actors: [core(320, 150, 1.6)],
+    },
+    ...perform([LAST_WORDS], heroes).map(([who, text]): Slide => ({
+      theme: 'desert',
+      who,
+      text,
+      actors: team(false),
+    })),
+    {
+      theme: 'jungle',
+      text: 'La brújula, por fin, deja de girar. Apunta hacia adelante.',
+      pan: 80,
+      actors: team(true),
+    },
+  ];
+}
 export const SECRET: Slide[] = [
   {
     theme: 'glitch',

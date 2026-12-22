@@ -13,7 +13,7 @@ Correr, disparar y cruzar diez realidades rotas, cada una con una regla propia, 
 
 ## Historia
 
-En 2186 el laboratorio Helix abre una grieta y el núcleo de la realidad se parte en diez fragmentos. AXEL, NOVA y TITAN los recuperan guiados por la doctora Vega. Los jefes llevan la misma firma: The Architect, que resulta ser Elías Vega, su hermano, decidido a crear un mundo sin errores. La historia se cuenta con un prólogo, transmisiones de radio, una frase al final de cada nivel y un desenlace.
+En 2186 el laboratorio Helix abre una grieta y el núcleo de la realidad se parte en diez fragmentos. AXEL, NOVA y TITAN los recuperan guiados por la doctora Vega. Los jefes llevan la misma firma: The Architect, que resulta ser Elías Vega, su hermano, decidido a crear un mundo sin errores. La historia se cuenta con un prólogo, transmisiones de radio, una frase al final de cada nivel y un desenlace. En las transmisiones responde siempre el héroe elegido, con sus propias palabras; en cooperativo responden los dos.
 
 ## Héroes
 

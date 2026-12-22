@@ -3,9 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { THEMES } from '../../src/art/themes';
 import { SFX } from '../../src/audio/sfx';
 import { AMBIENCE, SONGS } from '../../src/audio/songs';
-import { CAMPAIGN } from '../../src/content/campaign';
+import { CAMPAIGN, type LevelDef } from '../../src/content/campaign';
+import { HEROES } from '../../src/content/heroes';
+import { perform } from '../../src/content/story';
 import { TileMap } from '../../src/sim/physics';
-import { VIEW_H, VIEW_W } from '../../src/sim/types';
+import { VIEW_H, VIEW_W, type HeroId } from '../../src/sim/types';
+import { ending } from '../../src/ui/cinema';
 
 const levels = CAMPAIGN.map((def) => ({ def, level: def.build() })),
   main = levels.filter((l) => l.def.id <= 10);
@@ -98,5 +101,45 @@ describe('Música y sonido', () => {
       );
     expect(names.size).toBeGreaterThan(50);
     expect([...names].filter((n) => !(n in SFX))).toEqual([]);
+  });
+});
+describe('Historia', () => {
+  const ids: HeroId[] = ['axel', 'nova', 'titan', 'echo'],
+    names = ids.map((id) => HEROES[id].name),
+    lines = CAMPAIGN.flatMap((l) => l.intro);
+  it('en cada nivel solo habla el héroe con el que se juega', () => {
+    for (const def of CAMPAIGN)
+      for (const id of ids) {
+        const heroes = perform(def.intro, [id])
+          .map(([who]) => who)
+          .filter((who) => names.includes(who));
+        expect(heroes, `${def.name} con ${id}`).toEqual([HEROES[id].name]);
+      }
+  });
+  it('en cooperativo responden los dos jugadores, en su orden', () => {
+    for (const def of CAMPAIGN)
+      expect(
+        perform(def.intro, ['titan', 'nova'])
+          .map(([who]) => who)
+          .filter((who) => names.includes(who)),
+        def.name,
+      ).toEqual(['TITAN', 'NOVA']);
+  });
+  it('la doctora llama por su nombre a quien juega y le habla en singular o plural', () => {
+    const [, solo] = perform((CAMPAIGN[0] as LevelDef).intro, ['nova'])[0] ?? [],
+      [, duo] = perform((CAMPAIGN[0] as LevelDef).intro, ['nova', 'titan'])[0] ?? [];
+    expect(solo).toMatch(/^NOVA, .*tú puedes/);
+    expect(duo).toMatch(/^NOVA y TITAN, .*ustedes pueden/);
+  });
+  it('no quedan marcas sin resolver y cada héroe tiene frases propias', () => {
+    for (const heroes of [['axel'], ['axel', 'echo']] as HeroId[][])
+      for (const [, text] of perform(lines, heroes)) expect(text).not.toMatch(/[{}|]/);
+    for (const l of lines) if (!Array.isArray(l)) expect(new Set(Object.values(l)).size).toBe(4);
+  });
+  it('el final lo protagoniza quien jugó', () => {
+    for (const id of ids) {
+      const speakers = ending([id]).flatMap((s) => (s.who ? [s.who] : []));
+      expect(speakers).toEqual(['DRA. VEGA', HEROES[id].name]);
+    }
   });
 });

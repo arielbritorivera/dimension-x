@@ -9,7 +9,12 @@ test('nueva partida: menú, héroe, prólogo, radio y nivel jugable', async ({ p
   await expect(page.locator('.cinema')).toBeVisible();
   await page.getByRole('button', { name: 'SALTAR' }).click();
   await ready(page, 'level-1');
-  await expect(page.locator('.radio')).toContainText('DRA. VEGA');
+  await expect(page.locator('.radio .who')).toHaveText('DRA. VEGA');
+  // Un toque completa la frase y el siguiente avanza: ahora debe responder NOVA, la elegida.
+  await page.locator('.radio').click();
+  await expect(page.locator('.radio p')).toContainText('NOVA, aquí laboratorio Helix');
+  await page.locator('.radio').click();
+  await expect(page.locator('.radio .who')).toHaveText('NOVA');
   await page.getByRole('button', { name: 'SALTAR' }).click();
   await phase(page, 'play');
   const x = await page.evaluate(() => window.dimensionX.world?.players[0]?.x ?? 0);
@@ -65,7 +70,7 @@ test('vencer a un jefe a tiros abre los resultados y la siguiente dimensión', a
   expect(await page.evaluate(() => window.dimensionX.save.data.achievements)).toContain('first');
   await page.getByRole('button', { name: 'SIGUIENTE DIMENSIÓN' }).click();
   await ready(page, 'level-2');
-  await expect(page.locator('.radio')).toContainText('NOVA');
+  await expect(page.locator('.radio')).toContainText('DRA. VEGA');
   clean(errors);
 });
 

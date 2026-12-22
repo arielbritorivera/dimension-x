@@ -4,7 +4,8 @@ import { HINTS, LAST_LEVEL, SECRET_LEVEL, levelDef, type LevelDef } from '../con
 import { newMember, type Member } from '../sim/player';
 import type { Buttons, Difficulty, GameEvent, HeroId } from '../sim/types';
 import { World } from '../sim/world';
-import { ENDING, PROLOGUE, SECRET, cinematic, radio, type Scene } from '../ui/cinema';
+import { perform } from '../content/story';
+import { PROLOGUE, SECRET, cinematic, ending, radio, type Scene } from '../ui/cinema';
 import { h, moveFocus } from '../ui/dom';
 import { Hud } from '../ui/hud';
 import * as S from '../ui/screens';
@@ -382,7 +383,14 @@ export class Game implements SceneHost {
         };
         if (story)
           this.play(
-            radio(def.intro, () => uiSound(this.audio, 'type'), begin),
+            radio(
+              perform(
+                def.intro,
+                run.members.map((m) => m.hero),
+              ),
+              () => uiSound(this.audio, 'type'),
+              begin,
+            ),
             '',
           );
         else begin();
@@ -508,7 +516,7 @@ export class Game implements SceneHost {
     }
     this.play(
       cinematic(
-        ENDING,
+        ending(r.members.map((m) => m.hero)),
         () => uiSound(this.audio, 'type'),
         () => {
           this.phase = 'menu';

@@ -1,3 +1,4 @@
+import type { Script } from './story';
 import type { BossId } from '../sim/bosses';
 import { LevelBuilder, type Level } from '../sim/level';
 import { T } from '../sim/types';
@@ -23,8 +24,8 @@ export interface LevelDef {
   boss: BossId | null;
   /** Mecánica exclusiva, explicada en una frase al empezar. */
   mechanic: string;
-  /** Transmisión de radio que abre el nivel. */
-  intro: [speaker: string, line: string][];
+  /** Transmisión de radio que abre el nivel. Ver `story.ts`. */
+  intro: Script;
   outro: string;
   gravity?: number;
   dark?: boolean;
@@ -1128,12 +1129,17 @@ export const CAMPAIGN: LevelDef[] = [
     intro: [
       [
         'DRA. VEGA',
-        'Aquí laboratorio Helix. El núcleo dimensional se partió en diez fragmentos y ustedes tres son lo único que quedó en pie.',
+        '{heroes}, aquí laboratorio Helix. El núcleo dimensional se partió en diez fragmentos. Solo {tú puedes|ustedes pueden} reunirlos.',
       ],
-      ['AXEL', 'La brújula marca la Tierra. Pero no nuestra Tierra.'],
+      {
+        axel: 'La brújula marca la Tierra. Pero no nuestra Tierra.',
+        nova: '¿Dinosaurios? Bien. Por fin alguien que corre tanto como yo.',
+        titan: 'Vegetación: excesiva. Dientes: excesivos. Procediendo.',
+        echo: 'La selva otra vez. Esta vez sí recuerdo dónde muerden.',
+      },
       [
         'DRA. VEGA',
-        'Alguien pone implantes de combate a los dinosaurios. Encuentren el fragmento y averigüen quién.',
+        'Alguien pone implantes de combate a los dinosaurios. {Encuentra|Encuentren} el fragmento y {averigua|averigüen} quién.',
       ],
     ],
     outro: 'El implante del tiranosaurio lleva un sello: un ojo dentro de un cubo.',
@@ -1147,9 +1153,17 @@ export const CAMPAIGN: LevelDef[] = [
     boss: 'warden',
     mechanic: 'Las pasarelas de holograma se encienden y se apagan.',
     intro: [
-      ['NOVA', 'Conozco estas calles. Nací aquí... dentro de cincuenta y cinco años.'],
-      ['TITAN', 'Población detectada: cero. Policía detectada: toda.'],
-      ['NOVA', 'Entonces corremos por los tejados.'],
+      [
+        'DRA. VEGA',
+        'Ciudad Kaido, 2241. Toda la policía es automática y alguien le dio una orden: {detenerte|detenerlos}.',
+      ],
+      {
+        axel: 'Una ciudad entera y ni una luz en las ventanas. Alguien va a responder por esto.',
+        nova: 'Conozco estas calles. Nací aquí... dentro de cincuenta y cinco años.',
+        titan: 'Población detectada: cero. Policía detectada: toda.',
+        echo: 'En otro intento me atraparon en la segunda azotea. No pienso repetirlo.',
+      },
+      ['DRA. VEGA', 'Entonces {ve|vayan} por los tejados.'],
     ],
     outro: 'En los registros del WARDEN-9 hay una firma: THE ARCHITECT.',
     build: neonRuins,
@@ -1163,8 +1177,13 @@ export const CAMPAIGN: LevelDef[] = [
     dark: true,
     mechanic: 'Dispara a los cristales para encender la luz.',
     intro: [
-      ['AXEL', 'No veo nada. ¿Alguien trajo una linterna?'],
-      ['TITAN', 'Los cristales responden a la energía. Sugerencia: dispararles.'],
+      ['DRA. VEGA', 'Nueve kilómetros bajo tierra. Ahí abajo no llega ninguna luz.'],
+      {
+        axel: 'No veo nada. Menos mal que el casco brilla un poco.',
+        nova: 'Oscuro, hondo y lleno de cosas que muerden. Me encanta.',
+        titan: 'Los cristales responden a la energía. Conclusión: dispararles.',
+        echo: 'Dispara al cristal y mira arriba. Sí, estoy hablando conmigo.',
+      },
       ['DRA. VEGA', 'Cuidado: detecto una grieta que no figura en ningún mapa, detrás de un muro.'],
     ],
     outro: 'Dentro del cristal hay una memoria: el experimento no fue un accidente.',
@@ -1178,11 +1197,19 @@ export const CAMPAIGN: LevelDef[] = [
     boss: 'juggernaut',
     mechanic: 'Cintas y prensas: escucha el compás antes de cruzar.',
     intro: [
-      ['TITAN', 'Este lugar fabrica androides. Yo salí de una línea idéntica.'],
-      ['NOVA', '¿Quieres hablar de eso?'],
-      ['TITAN', 'Quiero apagarla.'],
+      [
+        'DRA. VEGA',
+        'Este imperio fabrica soldados día y noche. Los androides de Helix salieron de una línea idéntica.',
+      ],
+      {
+        axel: 'Entonces le debemos a TITAN apagarla. Voy.',
+        nova: 'TITAN nunca quiso hablar de este sitio. Ahora entiendo por qué.',
+        titan: 'Yo salí de aquí. Hoy vuelvo para apagarla.',
+        echo: 'He visto a TITAN apagar este lugar. Hoy me toca a mí.',
+      },
+      ['DRA. VEGA', 'Las prensas no distinguen a nadie. {Escucha|Escuchen} el compás.'],
     ],
-    outro: 'TITAN guarda silencio. Luego, por primera vez, elige su propio nombre.',
+    outro: 'La línea de montaje se detiene. El último molde lleva un nombre grabado: TITAN.',
     build: ironDominion,
   },
   {
@@ -1194,9 +1221,16 @@ export const CAMPAIGN: LevelDef[] = [
     wind: { power: 1.25, period: 420 },
     mechanic: 'Las ráfagas empujan: salta entre una y otra.',
     intro: [
-      ['DRA. VEGA', 'Las tormentas borran la señal. Si dejan de oírme, sigan el viento en contra.'],
-      ['AXEL', 'Algo se mueve bajo la arena.'],
-      ['NOVA', 'Algo muy grande se mueve bajo la arena.'],
+      [
+        'DRA. VEGA',
+        'Las tormentas borran la señal. Si {dejas|dejan} de oírme, {sigue|sigan} el viento en contra.',
+      ],
+      {
+        axel: 'Algo se mueve bajo la arena.',
+        nova: 'Algo muy grande se mueve bajo la arena. Y es rápido.',
+        titan: 'Vibración bajo mis pies. Masa estimada: demasiada.',
+        echo: 'Bajo la arena hay algo enorme. Siempre finge que no está.',
+      },
     ],
     outro: 'Cinco fragmentos. La brújula empieza a latir como un corazón.',
     build: sandstorm,
@@ -1209,9 +1243,14 @@ export const CAMPAIGN: LevelDef[] = [
     boss: 'colossus',
     mechanic: 'Los cristales de tiempo frenan todo lo hostil.',
     intro: [
-      ['AXEL', 'El reloj no avanza. Ni el mío ni el de nadie.'],
-      ['THE ARCHITECT', 'Hermoso, ¿verdad? Una realidad sin errores. Sin cambios. Sin ustedes.'],
-      ['NOVA', 'Así que tú eres el arquitecto.'],
+      ['THE ARCHITECT', 'Hermoso, ¿verdad? Una realidad sin errores. Sin cambios. Sin {ti|ustedes}.'],
+      {
+        axel: 'El reloj no avanza. ¿A esto lo llamas salvar el mundo?',
+        nova: 'Un mundo donde nadie se mueve. Mi peor pesadilla.',
+        titan: 'Realidad detenida. Error detectado: el arquitecto.',
+        echo: 'Yo sí sé lo que es quedarse en un mismo instante. No es hermoso.',
+      },
+      ['DRA. VEGA', 'Esa voz... no puede ser él.'],
     ],
     outro: 'Al caer el coloso, el reloj da un solo paso. Alguien tiene miedo.',
     build: frozenReality,
@@ -1224,9 +1263,16 @@ export const CAMPAIGN: LevelDef[] = [
     boss: 'forgemaster',
     mechanic: 'Cuando la lava suba, sube más rápido.',
     intro: [
-      ['TITAN', 'Aquí se forjan las piezas de su ejército.'],
-      ['DRA. VEGA', 'La presión del volcán es inestable. Si oyen la alarma, no miren abajo.'],
-      ['AXEL', 'Voy a mirar abajo. Siempre miro abajo.'],
+      [
+        'DRA. VEGA',
+        'Aquí se forjan las piezas de su ejército. Si {oyes|oyen} la alarma, no {mires|miren} abajo.',
+      ],
+      {
+        axel: 'Voy a mirar abajo. Siempre miro abajo.',
+        nova: 'Si la lava sube, yo subo más rápido.',
+        titan: 'Temperatura: peligrosa. Para la fábrica, no para mí.',
+        echo: 'La alarma suena tarde. Hay que correr antes de oírla.',
+      },
     ],
     outro: 'La forja se apaga. En los planos, una máquina con forma de rostro.',
     build: infernoFactory,
@@ -1239,11 +1285,16 @@ export const CAMPAIGN: LevelDef[] = [
     boss: 'specimen',
     mechanic: 'El ácido sube y baja: cruza con la marea baja.',
     intro: [
-      ['NOVA', 'Un momento. Estas paredes... es nuestro laboratorio.'],
-      ['DRA. VEGA', 'Es Helix, tres días después del experimento. No quería que lo vieran.'],
-      ['AXEL', '¿Quién dirigía el experimento, doctora?'],
+      {
+        axel: 'Esta puerta la crucé mil veces. Es nuestro laboratorio.',
+        nova: 'Un momento. Estas paredes... es nuestro laboratorio.',
+        titan: 'Coincidencia de planos: cien por ciento. Esto es Helix.',
+        echo: 'Aquí empezó todo. Y aquí empecé a repetirlo.',
+      },
+      ['DRA. VEGA', 'Es Helix, tres días después del experimento. No quería que {lo vieras|lo vieran}.'],
+      ['DRA. VEGA', '{Encuentra|Encuentren} los registros. {Mereces|Merecen} saber quién lo dirigía.'],
     ],
-    outro: 'El director del proyecto era Elías Vega. Su hermano. The Architect.',
+    outro: 'El director del proyecto era Elías Vega, el hermano de la doctora. The Architect.',
     build: biohazard,
   },
   {
@@ -1259,8 +1310,12 @@ export const CAMPAIGN: LevelDef[] = [
         'DRA. VEGA',
         'Elías quería una realidad perfecta. Le dije que la perfección no deja sitio para nadie.',
       ],
-      ['TITAN', 'Nueve fragmentos nos esperan. Uno nos observa.'],
-      ['NOVA', 'Pues que mire bien.'],
+      {
+        axel: 'Queda un fragmento aquí arriba. Después, él.',
+        nova: 'Que nos mire todo lo que quiera. No va a poder seguirme.',
+        titan: 'Ocho fragmentos a bordo. El noveno nos observa.',
+        echo: 'Desde aquí se ven todas mis partidas. Esta es la buena.',
+      },
     ],
     outro: 'Con nueve fragmentos, la brújula ya no apunta a un lugar. Apunta a él.',
     build: zeroGravity,
@@ -1273,9 +1328,14 @@ export const CAMPAIGN: LevelDef[] = [
     boss: 'architect',
     mechanic: 'Arriba y abajo son solo sugerencias.',
     intro: [
-      ['THE ARCHITECT', 'Llegaron. Los tres errores que no logré corregir.'],
-      ['AXEL', 'No somos errores. Somos la razón por la que esto funciona.'],
-      ['DRA. VEGA', 'Elías... déjalos arreglarlo. Déjame arreglarlo.'],
+      ['THE ARCHITECT', '{Llegaste|Llegaron}. {El error que no logré|Los errores que no logré} corregir.'],
+      {
+        axel: 'No soy un error. Soy quien sostiene esto cuando se rompe.',
+        nova: 'Pues intenta corregirme. Primero tendrás que alcanzarme.',
+        titan: 'Corrección: no soy un error. Soy una decisión.',
+        echo: 'Me borraste muchas veces. Mírame: sigo aquí.',
+      },
+      ['DRA. VEGA', 'Elías... {deja que lo arregle|deja que lo arreglen}. Déjame arreglarlo.'],
     ],
     outro: '',
     build: dimensionX,
@@ -1289,7 +1349,12 @@ export const CAMPAIGN: LevelDef[] = [
     mechanic: 'Este lugar no debería existir. Llévate todo.',
     intro: [
       ['¿¿¿???', 'n0 d3b3r1as p0d3r l33r 3st0'],
-      ['NOVA', 'Es un borrador. El mundo que intentó antes que el nuestro.'],
+      {
+        axel: 'Esto es un mundo a medio hacer. Alguien lo abandonó.',
+        nova: 'Es un borrador. El mundo que intentó antes que el nuestro.',
+        titan: 'Datos incompletos. Este lugar fue descartado.',
+        echo: 'Conozco este sitio. De aquí salí yo.',
+      },
     ],
     outro: '',
     build: dimensionZero,
